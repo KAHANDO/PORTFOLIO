@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Newton Kariithi Kahando | IT Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --navy:      #081828;
+    --navy-2:    #0d2035;
+    --navy-3:    #112540;
+    --teal:      #1a8080;
+    --teal-dim:  #134f5c;
+    --teal-glow: rgba(26,128,128,0.18);
+    --gold:      #d4a843;
+    --gold-dim:  rgba(212,168,67,0.15);
+    --white:     #f0f4fa;
+    --grey:      #8090a8;
+    --grey-2:    #b8c4d8;
+    --card:      #0c1f34;
+    --line:      rgba(255,255,255,0.07);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--navy);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; inset-inline: 0; z-index: 200;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 5%;
+    background: rgba(8,24,40,0.9);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--line);
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; color: var(--gold); text-decoration: none;
+    letter-spacing: 0.04em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--grey-2); text-decoration: none;
+    font-size: 0.8rem; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 9rem 5% 5rem;
+    position: relative; overflow: hidden;
+  }
+  .hero-mesh {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 55% 65% at 75% 35%, rgba(26,128,128,0.14) 0%, transparent 65%),
+      radial-gradient(ellipse 45% 55% at 20% 75%, rgba(212,168,67,0.07) 0%, transparent 60%);
+  }
+  .grid-lines {
+    position: absolute; inset: 0;
+    opacity: 0.03;
+    background-image:
+      linear-gradient(var(--grey) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grey) 1px, transparent 1px);
+    background-size: 55px 55px;
+  }
+  .hero-inner { position: relative; max-width: 780px; }
+  .eyebrow {
+    font-size: 0.72rem; letter-spacing: 0.28em; text-transform: uppercase;
+    color: var(--teal); font-weight: 600; margin-bottom: 1.3rem;
+    opacity: 0; animation: up .7s .15s forwards;
+  }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.6rem, 6vw, 4.8rem);
+    font-weight: 700; line-height: 1.08; margin-bottom: 1.1rem;
+    opacity: 0; animation: up .7s .3s forwards;
+  }
+  h1 em { font-style: italic; color: var(--gold); }
+  .hero-sub {
+    font-size: 1rem; color: var(--grey); max-width: 520px;
+    margin-bottom: 2.6rem;
+    opacity: 0; animation: up .7s .45s forwards;
+  }
+  .cta-row {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    opacity: 0; animation: up .7s .6s forwards;
+  }
+  .btn {
+    padding: .82rem 1.9rem; border-radius: 4px;
+    font-size: .88rem; font-weight: 600; letter-spacing: .05em;
+    text-decoration: none; transition: transform .2s, background .2s, border-color .2s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-teal { background: var(--teal); color: #fff; }
+  .btn-teal:hover { background: #1e9c9c; }
+  .btn-ghost { border: 1.5px solid rgba(212,168,67,.45); color: var(--gold); }
+  .btn-ghost:hover { background: var(--gold-dim); border-color: var(--gold); }
+
+  .stats-row {
+    display: flex; gap: 2.5rem; flex-wrap: wrap;
+    margin-top: 3.8rem; padding-top: 2rem;
+    border-top: 1px solid var(--line);
+    opacity: 0; animation: up .7s .75s forwards;
+  }
+  .stat-n {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; color: var(--gold); font-weight: 700; line-height: 1;
+  }
+  .stat-l { font-size: .72rem; color: var(--grey); letter-spacing: .1em; text-transform: uppercase; margin-top: .25rem; }
+
+  /* ── SECTIONS ── */
+  section { padding: 5.5rem 5%; }
+  .s-label { font-size: .7rem; letter-spacing: .28em; text-transform: uppercase; color: var(--teal); font-weight: 600; margin-bottom: .45rem; }
+  .s-title { font-family: 'Playfair Display', serif; font-size: clamp(1.7rem, 4vw, 2.5rem); font-weight: 700; line-height: 1.2; margin-bottom: .9rem; }
+  .s-line { width: 44px; height: 3px; background: var(--teal); border-radius: 2px; margin-bottom: 2.8rem; }
+  .s-line.centered { margin-inline: auto; }
+
+  /* ── ABOUT ── */
+  #about { background: var(--navy-2); }
+  .about-grid { display: grid; grid-template-columns: 260px 1fr; gap: 4.5rem; align-items: start; max-width: 1050px; margin: 0 auto; }
+  .profile-card {
+    background: var(--card);
+    border: 1px solid rgba(26,128,128,.2);
+    border-radius: 10px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+  }
+  .avatar-big { font-size: 4.5rem; margin-bottom: 1rem; }
+  .profile-card h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; margin-bottom: .2rem; }
+  .profile-card .p-role { font-size: .78rem; color: var(--teal); font-weight: 500; margin-bottom: 1.2rem; letter-spacing: .06em; }
+  .profile-tags { display: flex; flex-wrap: wrap; gap: .4rem; justify-content: center; }
+  .p-tag { background: rgba(26,128,128,.12); border: 1px solid rgba(26,128,128,.25); color: #80d0d0; padding: .22rem .65rem; border-radius: 3px; font-size: .7rem; }
+  .about-text p { color: var(--grey-2); margin-bottom: 1rem; font-size: .93rem; }
+  .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .85rem; margin-top: 1.6rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
+  .d-label { font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: .2rem; }
+  .d-val { font-size: .86rem; color: var(--white); }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--navy); }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.3rem; max-width: 1050px; margin: 0 auto; }
+  .sk-card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 8px; padding: 1.6rem;
+    transition: border-color .25s, transform .25s;
+  }
+  .sk-card:hover { border-color: rgba(26,128,128,.45); transform: translateY(-4px); }
+  .sk-icon { font-size: 1.8rem; margin-bottom: .8rem; }
+  .sk-card h3 { font-family: 'Playfair Display', serif; font-size: .98rem; margin-bottom: .85rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .tag { background: rgba(26,128,128,.1); border: 1px solid rgba(26,128,128,.22); color: #80d0c8; padding: .24rem .68rem; border-radius: 20px; font-size: .73rem; font-weight: 500; }
+
+  /* ── ATTACHMENT ── */
+  #attachment { background: var(--navy-2); }
+  .attach-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.8rem; max-width: 1050px; margin: 0 auto; }
+  .a-card {
+    background: var(--card);
+    border: 1px solid rgba(212,168,67,.14);
+    border-radius: 10px; padding: 2rem;
+    position: relative; overflow: hidden;
+  }
+  .a-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--teal), var(--gold)); }
+  .a-badge { display: inline-block; background: var(--gold-dim); color: var(--gold); padding: .2rem .7rem; border-radius: 3px; font-size: .68rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin-bottom: .9rem; }
+  .a-card h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; margin-bottom: .25rem; }
+  .a-meta { font-size: .8rem; color: var(--grey); margin-bottom: 1.3rem; }
+  .a-meta strong { color: var(--teal); }
+  .a-group-title { font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--grey); font-weight: 600; margin: 1rem 0 .45rem; }
+  .a-pills { display: flex; flex-wrap: wrap; gap: .38rem; }
+  .a-pill { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); color: var(--grey-2); padding: .22rem .65rem; border-radius: 4px; font-size: .73rem; }
+
+  /* ── EDUCATION ── */
+  #education { background: var(--navy); }
+  .edu-wrap { max-width: 760px; margin: 0 auto; }
+  .tl { position: relative; padding-left: 2rem; }
+  .tl::before { content: ''; position: absolute; left: 5px; top: 8px; bottom: 0; width: 1px; background: linear-gradient(to bottom, var(--teal), transparent); }
+  .tl-item { position: relative; margin-bottom: 2.5rem; }
+  .tl-dot { position: absolute; left: -2rem; top: 6px; width: 13px; height: 13px; border-radius: 50%; background: var(--navy); border: 2.5px solid var(--teal); }
+  .tl-date { font-size: .7rem; color: var(--teal); letter-spacing: .12em; text-transform: uppercase; font-weight: 600; margin-bottom: .25rem; }
+  .tl-deg { font-family: 'Playfair Display', serif; font-size: 1.08rem; font-weight: 700; }
+  .tl-school { font-size: .82rem; color: var(--grey); margin-bottom: .35rem; }
+  .tl-badge { display: inline-block; background: rgba(26,128,128,.15); border: 1px solid rgba(26,128,128,.3); color: #80d0c8; padding: .18rem .6rem; border-radius: 3px; font-size: .7rem; font-weight: 500; }
+  .tl-badge.ongoing { background: rgba(212,168,67,.12); border-color: rgba(212,168,67,.3); color: var(--gold); }
+
+  /* ── CERT STRIP ── */
+  .cert-strip { display: flex; flex-wrap: wrap; gap: 1rem; max-width: 760px; margin: 2.5rem auto 0; }
+  .cert-c { background: var(--card); border: 1px solid rgba(212,168,67,.18); border-radius: 8px; padding: 1.1rem 1.3rem; display: flex; align-items: center; gap: .8rem; flex: 1 1 200px; transition: border-color .2s; }
+  .cert-c:hover { border-color: var(--gold); }
+  .cert-c .ci { font-size: 1.4rem; flex-shrink: 0; }
+  .cert-c .cn { font-size: .82rem; font-weight: 600; color: var(--white); }
+  .cert-c .co { font-size: .72rem; color: var(--grey); }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--navy-3); text-align: center; }
+  .contact-inner { max-width: 660px; margin: 0 auto; }
+  .c-intro { color: var(--grey-2); font-size: .93rem; margin-bottom: 2.8rem; }
+  .contact-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(148px, 1fr)); gap: .9rem; }
+  .cc {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 8px; padding: 1.4rem 1rem;
+    text-decoration: none; transition: border-color .2s, transform .2s;
+  }
+  .cc:hover { border-color: var(--teal); transform: translateY(-3px); }
+  .cc-i { font-size: 1.7rem; margin-bottom: .5rem; }
+  .cc-l { font-size: .68rem; color: var(--teal); letter-spacing: .12em; text-transform: uppercase; font-weight: 600; margin-bottom: .25rem; }
+  .cc-v { color: var(--white); font-size: .8rem; word-break: break-all; }
+  .c-note { color: var(--grey); font-size: .8rem; margin-top: 2rem; }
+
+  /* ── FOOTER ── */
+  footer { background: var(--navy); text-align: center; padding: 2rem 5%; border-top: 1px solid var(--line); color: var(--grey); font-size: .78rem; }
+  footer span { color: var(--gold); }
+
+  /* ── ANIMATION ── */
+  @keyframes up { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+  .reveal { opacity: 0; transform: translateY(26px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.vis { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 768px) {
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .attach-grid { grid-template-columns: 1fr; }
+    .nav-links { gap: 1.1rem; }
+    .nav-links a { font-size: .72rem; }
+    .stats-row { gap: 1.6rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="logo">N. Kariithi</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#attachment">Attachment</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-mesh"></div>
+  <div class="grid-lines"></div>
+  <div class="hero-inner">
+    <p class="eyebrow">Information Technology · Mount Kenya University</p>
+    <h1>Newton Kariithi<br/><em>Kahando</em></h1>
+    <p class="hero-sub">A driven IT student with real-world field experience in networking, cybersecurity, hardware support, and databases — passionate about building solutions that matter.</p>
+    <div class="cta-row">
+      <a href="#attachment" class="btn btn-teal">View My Experience</a>
+      <a href="#contact" class="btn btn-ghost">Get In Touch</a>
+    </div>
+    <div class="stats-row">
+      <div><div class="stat-n">3+</div><div class="stat-l">Years in IT</div></div>
+      <div><div class="stat-n">2</div><div class="stat-l">Industrial Attachments</div></div>
+      <div><div class="stat-n">3</div><div class="stat-l">IT Qualifications</div></div>
+      <div><div class="stat-n">10+</div><div class="stat-l">Technical Skills</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="reveal">
+      <div class="profile-card">
+        <div class="avatar-big">👨‍💻</div>
+        <h3>Newton Kariithi Kahando</h3>
+        <p class="p-role">BSc IT Student · Field Technician</p>
+        <div class="profile-tags">
+          <span class="p-tag">Networking</span>
+          <span class="p-tag">Cybersecurity</span>
+          <span class="p-tag">Hardware</span>
+          <span class="p-tag">Databases</span>
+          <span class="p-tag">Car Enthusiast</span>
+        </div>
+      </div>
+    </div>
+    <div class="reveal">
+      <p class="s-label">About Me</p>
+      <h2 class="s-title">Technology with Purpose &amp; Passion</h2>
+      <div class="s-line"></div>
+      <p>I'm Newton Kariithi Kahando — an Information Technology student at Mount Kenya University currently in my BSc programme. My journey in IT began in 2022 and has progressed steadily through Certificate, Diploma, and now Degree level, driven by a deep passion for how technology solves real problems.</p>
+      <p>I've had the privilege of gaining hands-on experience through two industrial attachments at <strong style="color:var(--white)">Nairobi City Water and Sewerage Company</strong>, working across the Kariobangi and Westlands regions. These attachments sharpened my technical skills and gave me the confidence to diagnose and resolve live IT challenges.</p>
+      <p>Beyond IT, I'm a car enthusiast curious about how technology is reshaping the automotive industry — an area I see as an exciting frontier for IT professionals.</p>
+      <div class="detail-grid">
+        <div><div class="d-label">Location</div><div class="d-val">Nairobi, Kenya</div></div>
+        <div><div class="d-label">University</div><div class="d-val">Mount Kenya University</div></div>
+        <div><div class="d-label">Programme</div><div class="d-val">BSc Information Technology</div></div>
+        <div><div class="d-label">Status</div><div class="d-val">Open to Opportunities</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div style="text-align:center;" class="reveal">
+    <p class="s-label">What I Know</p>
+    <h2 class="s-title">Skills &amp; Competencies</h2>
+    <div class="s-line centered"></div>
+  </div>
+  <div class="skills-grid">
+    <div class="sk-card reveal">
+      <div class="sk-icon">🌐</div>
+      <h3>Networking</h3>
+      <div class="tags">
+        <span class="tag">Router Configuration</span>
+        <span class="tag">Switch Setup</span>
+        <span class="tag">Access Points</span>
+        <span class="tag">IP Addressing</span>
+        <span class="tag">Subnetting</span>
+        <span class="tag">Network Monitoring</span>
+        <span class="tag">Troubleshooting</span>
+      </div>
+    </div>
+    <div class="sk-card reveal">
+      <div class="sk-icon">🖥️</div>
+      <h3>Hardware &amp; Support</h3>
+      <div class="tags">
+        <span class="tag">Computer Assembly</span>
+        <span class="tag">Maintenance &amp; Repair</span>
+        <span class="tag">Fault Diagnosis</span>
+        <span class="tag">Printer Config</span>
+        <span class="tag">Peripheral Setup</span>
+      </div>
+    </div>
+    <div class="sk-card reveal">
+      <div class="sk-icon">⚙️</div>
+      <h3>Software &amp; Systems</h3>
+      <div class="tags">
+        <span class="tag">Windows OS</span>
+        <span class="tag">macOS</span>
+        <span class="tag">OS Installation</span>
+        <span class="tag">System Configuration</span>
+      </div>
+    </div>
+    <div class="sk-card reveal">
+      <div class="sk-icon">🔐</div>
+      <h3>Cybersecurity</h3>
+      <div class="tags">
+        <span class="tag">Security Policies</span>
+        <span class="tag">Firewall Config</span>
+        <span class="tag">Vulnerability ID</span>
+        <span class="tag">Security Protocols</span>
+        <span class="tag">Data Backup &amp; Recovery</span>
+      </div>
+    </div>
+    <div class="sk-card reveal">
+      <div class="sk-icon">🗄️</div>
+      <h3>Database &amp; Data</h3>
+      <div class="tags">
+        <span class="tag">SQL Queries</span>
+        <span class="tag">DB Management</span>
+        <span class="tag">Data Entry</span>
+        <span class="tag">Data Validation</span>
+      </div>
+    </div>
+    <div class="sk-card reveal">
+      <div class="sk-icon">🎨</div>
+      <h3>Design &amp; Soft Skills</h3>
+      <div class="tags">
+        <span class="tag">CorelDRAW</span>
+        <span class="tag">Communication</span>
+        <span class="tag">Teamwork</span>
+        <span class="tag">Time Management</span>
+        <span class="tag">Problem Solving</span>
+        <span class="tag">Adaptability</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRIAL ATTACHMENT -->
+<section id="attachment">
+  <div style="text-align:center;" class="reveal">
+    <p class="s-label">Field Experience</p>
+    <h2 class="s-title">Industrial Attachments</h2>
+    <div class="s-line centered"></div>
+  </div>
+  <div class="attach-grid">
+
+    <div class="a-card reveal">
+      <span class="a-badge">Certificate Attachment · 2023</span>
+      <h3>Nairobi City Water &amp; Sewerage Company</h3>
+      <p class="a-meta">📍 Kariobangi, Northeastern Region &nbsp;·&nbsp; <strong>May – August 2023</strong></p>
+
+      <div class="a-group-title">🌐 Networking</div>
+      <div class="a-pills">
+        <span class="a-pill">Network Troubleshooting</span>
+        <span class="a-pill">Network Monitoring</span>
+        <span class="a-pill">Router Configuration</span>
+        <span class="a-pill">Switch Configuration</span>
+        <span class="a-pill">Access Point Setup</span>
+      </div>
+      <div class="a-group-title">🖥️ Hardware &amp; Support</div>
+      <div class="a-pills">
+        <span class="a-pill">Computer Assembly</span>
+        <span class="a-pill">Maintenance &amp; Repair</span>
+        <span class="a-pill">Hardware Fault Diagnosis</span>
+      </div>
+      <div class="a-group-title">⚙️ Software &amp; Systems</div>
+      <div class="a-pills">
+        <span class="a-pill">Windows OS Install &amp; Config</span>
+        <span class="a-pill">macOS Install &amp; Config</span>
+      </div>
+      <div class="a-group-title">🤝 Professional Skills</div>
+      <div class="a-pills">
+        <span class="a-pill">Communication</span>
+        <span class="a-pill">Teamwork</span>
+        <span class="a-pill">Adaptability</span>
+      </div>
+    </div>
+
+    <div class="a-card reveal">
+      <span class="a-badge">Diploma Attachment · 2024</span>
+      <h3>Nairobi City Water &amp; Sewerage Company</h3>
+      <p class="a-meta">📍 Westlands Region, Nairobi &nbsp;·&nbsp; <strong>Sept – November 2024</strong></p>
+
+      <div class="a-group-title">🌐 Networking &amp; Technical</div>
+      <div class="a-pills">
+        <span class="a-pill">IP Addressing</span>
+        <span class="a-pill">Subnetting</span>
+        <span class="a-pill">Network Monitoring</span>
+        <span class="a-pill">Printer &amp; Device Config</span>
+      </div>
+      <div class="a-group-title">🔐 Cybersecurity</div>
+      <div class="a-pills">
+        <span class="a-pill">Security Policies</span>
+        <span class="a-pill">Firewall Config</span>
+        <span class="a-pill">Vulnerability Identification</span>
+        <span class="a-pill">Data Backup &amp; Recovery</span>
+      </div>
+      <div class="a-group-title">🗄️ Database</div>
+      <div class="a-pills">
+        <span class="a-pill">SQL Queries</span>
+        <span class="a-pill">Database Management</span>
+        <span class="a-pill">Data Entry &amp; Validation</span>
+      </div>
+      <div class="a-group-title">🌱 Growth &amp; Professional Skills</div>
+      <div class="a-pills">
+        <span class="a-pill">Time Management</span>
+        <span class="a-pill">User Support</span>
+        <span class="a-pill">Problem Solving</span>
+        <span class="a-pill">Work Ethic</span>
+        <span class="a-pill">Professional Networking</span>
+        <span class="a-pill">Career Clarity</span>
+        <span class="a-pill">Confidence Building</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div style="text-align:center;" class="reveal">
+    <p class="s-label">Academic Journey</p>
+    <h2 class="s-title">Education</h2>
+    <div class="s-line centered"></div>
+  </div>
+  <div class="edu-wrap">
+    <div class="tl reveal">
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-date">January 2025 – Present</div>
+        <div class="tl-deg">Bachelor of Science in Information Technology</div>
+        <div class="tl-school">Mount Kenya University — Thika, Kenya</div>
+        <span class="tl-badge ongoing">🎓 Currently Ongoing</span>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-date">September 2023 – December 2024</div>
+        <div class="tl-deg">Diploma in Information Technology</div>
+        <div class="tl-school">Mount Kenya University — Thika, Kenya</div>
+        <span class="tl-badge">✅ Completed · December 2024</span>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-date">2022 – August 2023</div>
+        <div class="tl-deg">Certificate in Information Technology</div>
+        <div class="tl-school">Mount Kenya University — Thika, Kenya</div>
+        <span class="tl-badge">✅ Completed · August 2023</span>
+      </div>
+
+    </div>
+
+    <div class="cert-strip reveal">
+      <div class="cert-c">
+        <span class="ci">🏅</span>
+        <div>
+          <div class="cn">Certificate in CorelDRAW</div>
+          <div class="co">Graphic Design · Corel Corporation</div>
+        </div>
+      </div>
+      <div class="cert-c">
+        <span class="ci">🎓</span>
+        <div>
+          <div class="cn">Certificate in IT</div>
+          <div class="co">Mount Kenya University · 2023</div>
+        </div>
+      </div>
+      <div class="cert-c">
+        <span class="ci">🎓</span>
+        <div>
+          <div class="cn">Diploma in IT</div>
+          <div class="co">Mount Kenya University · 2024</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <p class="s-label">Let's Connect</p>
+    <h2 class="s-title reveal">Get In Touch</h2>
+    <div class="s-line centered"></div>
+    <p class="c-intro reveal">Open to internship opportunities, attachments, and professional connections across networking, cybersecurity, and IT support.</p>
+    <div class="contact-cards reveal">
+      <a href="mailto:Kariithinewton308@gmail.com" class="cc">
+        <div class="cc-i">✉️</div>
+        <div class="cc-l">Email</div>
+        <div class="cc-v">Kariithinewton308@gmail.com</div>
+      </a>
+      <a href="tel:+254790570950" class="cc">
+        <div class="cc-i">📞</div>
+        <div class="cc-l">Phone</div>
+        <div class="cc-v">+254 790 570 950</div>
+      </a>
+      <a href="https://www.linkedin.com/in/newton-kariithi-kahando-501a81287/" target="_blank" class="cc">
+        <div class="cc-i">💼</div>
+        <div class="cc-l">LinkedIn</div>
+        <div class="cc-v">Newton Kariithi</div>
+      </a>
+      <a href="https://github.com/KAHANDO" target="_blank" class="cc">
+        <div class="cc-i">🐙</div>
+        <div class="cc-l">GitHub</div>
+        <div class="cc-v">github.com/KAHANDO</div>
+      </a>
+    </div>
+    <p class="c-note reveal">📍 Based in <span style="color:var(--gold)">Nairobi, Kenya</span> &nbsp;·&nbsp; Available for opportunities in Networking, Cybersecurity &amp; IT Support</p>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 <span>Newton Kariithi Kahando</span> · All Rights Reserved</p>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting) e.target.classList.add('vis'); }), { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
