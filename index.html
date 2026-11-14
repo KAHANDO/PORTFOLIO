@@ -162,6 +162,26 @@
   .tag { background: rgba(26,128,128,.1); border: 1px solid rgba(26,128,128,.22); color: #80d0c8; padding: .24rem .68rem; border-radius: 20px; font-size: .73rem; font-weight: 500; }
 
   /* ── ATTACHMENT ── */
+    /* PROJECTS */
+  #projects { background: var(--navy-3); }
+  .proj-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.8rem; max-width: 1050px; margin: 0 auto; }
+  .p-card { background: var(--card); border: 1px solid rgba(26,128,128,.2); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; transition: border-color .25s, transform .25s; }
+  .p-card:hover { border-color: rgba(212,168,67,.45); transform: translateY(-4px); }
+  .p-shot { height: 190px; display: flex; align-items: center; justify-content: center; font-size: 3.2rem; border-bottom: 1px solid var(--line); background: linear-gradient(135deg, var(--teal-dim), var(--navy-2)); }
+  .p-shot img { width: 100%; height: 100%; object-fit: cover; }
+  .p-body { padding: 1.7rem; display: flex; flex-direction: column; flex: 1; }
+  .p-type { display: inline-block; align-self: flex-start; background: var(--gold-dim); color: var(--gold); padding: .2rem .7rem; border-radius: 3px; font-size: .68rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin-bottom: .8rem; }
+  .p-body h3 { font-family: 'Playfair Display', serif; font-size: 1.25rem; margin-bottom: .5rem; }
+  .p-desc { color: var(--grey-2); font-size: .88rem; margin-bottom: 1rem; }
+  .p-role { color: var(--grey); font-size: .8rem; margin-bottom: 1rem; padding: .6rem .8rem; border-left: 2px solid var(--gold); background: rgba(212,168,67,.05); }
+  .p-role strong { color: var(--gold); }
+  .p-list { list-style: none; margin-bottom: 1.2rem; }
+  .p-list li { color: var(--grey-2); font-size: .82rem; padding-left: 1.1rem; position: relative; margin-bottom: .3rem; }
+  .p-list li::before { content: '\25B8'; position: absolute; left: 0; color: var(--teal); }
+  .p-links { margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--line); display: flex; gap: 1rem; flex-wrap: wrap; }
+  .p-links a { color: var(--gold); font-size: .8rem; font-weight: 600; text-decoration: none; }
+  .p-links a:hover { text-decoration: underline; }
+  .p-links .p-note { color: var(--grey); font-size: .78rem; }
   #attachment { background: var(--navy-2); }
   .attach-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.8rem; max-width: 1050px; margin: 0 auto; }
   .a-card {
@@ -228,6 +248,7 @@
   @media (max-width: 768px) {
     .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
     .attach-grid { grid-template-columns: 1fr; }
+    .proj-grid { grid-template-columns: 1fr; }
     .nav-links { gap: 1.1rem; }
     .nav-links a { font-size: .72rem; }
     .stats-row { gap: 1.6rem; }
@@ -242,6 +263,7 @@
   <ul class="nav-links">
     <li><a href="#about">About</a></li>
     <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
     <li><a href="#attachment">Attachment</a></li>
     <li><a href="#education">Education</a></li>
     <li><a href="#contact">Contact</a></li>
@@ -381,6 +403,64 @@
   </div>
 </section>
 
+<!-- PROJECTS -->
+<section id="projects">
+  <div style="text-align:center;" class="reveal">
+    <p class="s-label">What I've Built</p>
+    <h2 class="s-title">Featured Projects</h2>
+    <div class="s-line centered"></div>
+  </div>
+  <div class="proj-grid">
+
+    <div class="p-card reveal">
+      <div class="p-shot">&#128663;</div>
+      <div class="p-body">
+        <span class="p-type">Web Application &middot; BSc Project</span>
+        <h3>AutoTrace</h3>
+        <p class="p-desc">A platform for verifying, trading and financing second-hand vehicles in Kenya. It helps buyers check a car's history before they pay.</p>
+        <p class="p-role"><strong>My role:</strong> Concept, product design, requirements and documentation.</p>
+        <ul class="p-list">
+          <li>Marketplace for browsing and listing vehicles</li>
+          <li>Vehicle history report, unlocked with an M-Pesa payment</li>
+          <li>Dealership option for sellers</li>
+          <li>Full project documentation (proposal and final report)</li>
+        </ul>
+        <div class="tags" style="margin-bottom:1.2rem;">
+          <span class="tag">Node.js</span>
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">M-Pesa Daraja API</span>
+        </div>
+        <div class="p-links">
+          <span class="p-note">Source code private &middot; demo available on request</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="p-card reveal">
+      <div class="p-shot">&#128230;</div>
+      <div class="p-body">
+        <span class="p-type">Android App</span>
+        <h3>SpareDash</h3>
+        <p class="p-desc">An Android app for ordering car spare parts and having them delivered, with clear tracking from order to doorstep.</p>
+        <p class="p-role"><strong>My role:</strong> Concept, UI design and product direction. Developed with AI assistance.</p>
+        <ul class="p-list">
+          <li>Order tracking screen with a four-stage status timeline</li>
+          <li>Clean navy and orange interface</li>
+          <li>Built with native Android XML layouts</li>
+        </ul>
+        <div class="tags" style="margin-bottom:1.2rem;">
+          <span class="tag">Android Studio</span>
+          <span class="tag">XML Views</span>
+          <span class="tag">Mobile UI Design</span>
+        </div>
+        <div class="p-links">
+          <span class="p-note">Screenshots and repo link coming soon</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
 <!-- INDUSTRIAL ATTACHMENT -->
 <section id="attachment">
   <div style="text-align:center;" class="reveal">
